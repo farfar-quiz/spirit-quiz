@@ -2151,6 +2151,7 @@ function renderQuestion(animate = true) {
   $('q-label').textContent = `QUESTION ${String(state.current + 1).padStart(2, '0')}` + (q.weight > 1 ? '・靈魂題' : '');
   $('q-title').textContent = q.title;
   $('q-art').innerHTML = ART[q.art] || '';
+  if (window.setScene) window.setScene(state.current);
   $('progress-leaf').style.left = `${((state.current + 1) / total) * 100}%`;
   track('question_view', { q: state.current + 1 });
   state.qStart = performance.now();
@@ -2782,5 +2783,6 @@ $('btn-retry').addEventListener('click', () => {
   showScreen('landing');
 });
 </script>
+<script src="js/scenes.js"></script>
 </body>
 </html>
